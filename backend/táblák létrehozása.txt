@@ -28,11 +28,10 @@ CREATE TABLE phantom_user(
     REFERENCES club(clubId)
     
 );
-
 CREATE Table club_membership(
     userId int,
     clubId int,
-    permission int,
+    permission BINARY,
     
     CONSTRAINT fk_Membership
     FOREIGN KEY (userId)
@@ -44,16 +43,31 @@ CREATE Table club_membership(
 );
 
 CREATE Table results(
-    userId int,
-    phantomId int,
-    userPoint float,
-    phantomPoint float,
+    resultId int Primary KEY AUTO_INCREMENT,
+    playerID int,
+    playerPoint float,
     
-    CONSTRAINT fk_User
-    FOREIGN KEY (userId)
+    CONSTRAINT fk_Player
+    FOREIGN KEY (playerID)
     REFERENCES chess_user(userId),
     
-    CONSTRAINT fk_Phantom
-    FOREIGN KEY (phantomId)
+    CONSTRAINT fk_Player2
+    FOREIGN KEY (playerID)
     REFERENCES phantom_user(phantomId)
+
+);
+
+Create Table tournament(
+    tournamentId int Primary KEY AUTO_INCREMENT,
+    rounds int,
+    clubId int NOT Null,
+    resultId int NOT NUll,
+    
+    CONSTRAINT fk_Club
+    FOREIGN KEY (clubId)
+    REFERENCES club(clubId),
+    
+    CONSTRAINT fk_Result
+    FOREIGN KEY (resultId)
+    REFERENCES results(resultId)
 );
