@@ -2,8 +2,10 @@ CREATE TABLE chess_user(
     userId int PRIMARY KEY AUTO_INCREMENT NOT Null,
     name Varchar(30) Not Null,
     elo int NOT Null,
+    highestElo int NOT NULL,
     email Varchar(50) UNIQUE NOT Null,
-    passwordHash VarChar(100) NOT Null
+    passwordHash VarChar(100) NOT Null,
+    playedGames INT
 );
 
 CREATE TABLE club(

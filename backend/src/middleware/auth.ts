@@ -11,7 +11,6 @@ export const authenticate=(req:Request,res:Response,next:NextFunction)=>{
     }
     try {
         const decodedToken = jwt.verify(token, process.env.JWT_SECRET as string) as { id: number };
-        req.user = decodedToken;
         next();
     } catch (error) {
         console.log("Token verification error:", error);
