@@ -17,9 +17,6 @@
 
 body {
   margin: 0;
-  min-width: 320px;
-  min-height: 100vh;
-  padding: clamp(24px, 6vw, 64px) 24px;
   background: #080808;
 }
 
@@ -27,8 +24,10 @@ button, input, select, textarea { font: inherit; }
 button { cursor: pointer; }
 
 .app-shell {
-  width: min(100%, 1120px);
-  margin: 0 auto;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .main-nav {
@@ -62,8 +61,7 @@ button { cursor: pointer; }
 .main-nav button.active span { color: #6b665b; }
 
 .content-panel {
-  min-height: 650px;
-  padding: 54px 36px 26px;
+  padding: 54px clamp(36px, 4vw, 80px) 26px;
   background: var(--paper);
 }
 
@@ -345,10 +343,9 @@ button { cursor: pointer; }
 .dialog-result p { margin: 0 0 20px; white-space: pre-line; font-size: 14px; line-height: 1.7; }
 
 @media (max-width: 700px) {
-  body { padding: 14px 10px; }
   .main-nav { min-height: 72px; }
   .main-nav button { font-size: 12px; }
-  .content-panel { min-height: calc(100vh - 100px); padding: 32px 18px 22px; }
+  .content-panel { padding: 32px 18px 22px; }
   .page-intro { padding-bottom: 26px; }
   .intro-description { margin-top: 18px; font-size: 14px; }
   .event-card { padding: 20px 17px; }
