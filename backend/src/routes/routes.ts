@@ -1,7 +1,9 @@
 import { Router } from "express"
+import { login, register } from "../controllers/user/auth.ts"
 
-const router:Router=Router()
+const router: Router = Router()
 
-router.get("/",()=>{
-    console.log("Fut a szerver")
-})
+router.post("/register", register)
+router.post("/login", login)
+
+export default router

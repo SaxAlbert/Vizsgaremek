@@ -5,7 +5,7 @@ interface IResult{
 }
 
 class Result implements IResult{
-    private _id:number
+    readonly _id:number
     private _player_id:number
     private _player_point:number
 
@@ -17,9 +17,6 @@ class Result implements IResult{
 
     get id(){
         return this._id
-    }
-    set id(value:number){
-        this._id=value
     }
     get player_id(){
         return this._player_id

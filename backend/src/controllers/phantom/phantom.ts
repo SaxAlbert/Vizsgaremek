@@ -6,7 +6,7 @@ interface IPhantom{
 }
 
 class Phantom implements IPhantom{
-    private _id:number
+    readonly _id:number
     private _name: string
     private _elo:number
     private _clubId:number
@@ -20,9 +20,6 @@ class Phantom implements IPhantom{
 
     get id(){
         return this._id
-    }
-    set id(value:number){
-        this._id=value
     }
     get name(){
         return this._name

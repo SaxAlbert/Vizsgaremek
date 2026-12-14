@@ -6,7 +6,7 @@ interface IClub{
 }
 
 class Club implements IClub{
-    private _id:number
+    readonly _id:number
     private _name:string
     private _isPrivate:boolean
     private _maker:number
@@ -20,9 +20,6 @@ class Club implements IClub{
 
     get id(){
         return this._id
-    }
-    set id(value:number){
-        this._id=value
     }
     get name(){
         return this._name

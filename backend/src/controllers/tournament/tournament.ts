@@ -4,7 +4,7 @@ interface ITournament{
     result:number
 }
 class Tournament implements ITournament{
-    private _id:number
+    readonly _id:number
     private _rounds:number
     private _result:number
 
@@ -16,9 +16,6 @@ class Tournament implements ITournament{
 
     get id(){
         return this._id
-    }
-    set id(value:number){
-        this._id=value
     }
     get rounds(){
         return this._rounds

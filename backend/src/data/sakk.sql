@@ -1,3 +1,8 @@
+-- Active: 1795128144745@@127.0.0.1@3303@mysql
+CREATE DATABASE SAKK
+
+USE SAKK
+
 CREATE TABLE chess_user(
     userId int PRIMARY KEY AUTO_INCREMENT NOT Null,
     name Varchar(30) Not Null,
