@@ -47,34 +47,29 @@ export const register = async (req: Request, res: Response) => {
 export const login = async (req: Request, res: Response) => {
     const { email, password } = req.body
 
-    // 1) Validate the input
     if (!email || !password || typeof password !== "string") {
         return res.status(400).json({ message: "Hiányos adatok" })
     }
 
     try {
-        // 2) Find the user by email
         const [rows] = await pool.execute<RowDataPacket[]>(
             "SELECT userId, name, email, elo, passwordHash FROM chess_user WHERE email = ?",
             [email]
         )
         const user = rows[0]
 
-        // 3) No such email
         if (!user) {
             return res.status(401).json({ message: "Hibás email vagy jelszó" })
         }
 
-        // 4) Check the password (hash first, plain password second)
         const passwordOk = await argon2.verify(user.passwordHash, password)
         if (!passwordOk) {
             return res.status(401).json({ message: "Hibás email vagy jelszó" })
         }
 
-        // 5) Create the token
         const token = jwt.sign({ id: user.userId }, config.secret, { expiresIn: "1h" })
 
-        // 6) Respond (no passwordHash!)
+
         return res.status(200).json({
             token,
             user: { id: user.userId, name: user.name, email: user.email, elo: user.elo },
